@@ -8,7 +8,7 @@ import (
 func newTestRegistry(staleAfter time.Duration) (*Registry, *time.Time) {
 	reg := NewRegistry(staleAfter)
 	current := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
-	reg.now = func() time.Time { return current }
+	reg.SetClock(func() time.Time { return current })
 	return reg, &current
 }
 

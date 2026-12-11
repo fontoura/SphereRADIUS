@@ -62,6 +62,14 @@ func NewRegistry(staleAfter time.Duration) *Registry {
 	}
 }
 
+// SetClock overrides the time source used for registration, heartbeats, and
+// staleness checks. It is intended for tests.
+func (r *Registry) SetClock(now func() time.Time) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.now = now
+}
+
 // Register adds a new radlet or refreshes an existing one. The last-seen time
 // is set to the current time.
 func (r *Registry) Register(reg Registration) *Radlet {
