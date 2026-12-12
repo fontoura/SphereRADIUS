@@ -1,0 +1,25 @@
+dn: ou=people,dc=example,dc=org
+objectClass: organizationalUnit
+ou: people
+
+dn: uid=alice,dc=example,dc=org
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: alice
+cn: Alice Example
+sn: Example
+uidNumber: 1001
+gidNumber: 1001
+homeDirectory: /home/alice
+userPassword: alicepass
+
+dn: uid=bob,dc=example,dc=org
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: bob
+cn: Bob Example
+sn: Example
+uidNumber: 1002
+gidNumber: 1002
+homeDirectory: /home/bob
+userPassword: bobpass

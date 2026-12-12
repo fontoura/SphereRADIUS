@@ -1,0 +1,43 @@
+services:
+  ldap:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.ldap
+    command: ["--copy-service"]
+    environment:
+      LDAP_ORGANISATION: "Example Org"
+      LDAP_DOMAIN: "example.org"
+      LDAP_ADMIN_PASSWORD: "admin"
+    healthcheck:
+      test: ["CMD", "ldapsearch", "-x", "-H", "ldap://localhost:389", "-b", "dc=example,dc=org", "-D", "cn=admin,dc=example,dc=org", "-w", "admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  control-plane:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.controlplane
+    depends_on:
+      ldap:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  radlet:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.dataplane
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    environment:
+      RADLET_ID: "radlet-1"
+      CONTROL_PLANE_URL: "http://control-plane:8080"
+    ports:
+      - "1812:1812/udp"

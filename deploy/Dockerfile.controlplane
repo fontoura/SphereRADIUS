@@ -1,0 +1,14 @@
+FROM golang:1.27-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /out/spherad-controlplane ./cmd/spherad-controlplane
+
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates wget
+COPY --from=build /out/spherad-controlplane /usr/local/bin/spherad-controlplane
+COPY deploy/controlplane/config.yaml /etc/spherad/config.yaml
+EXPOSE 8080
+ENTRYPOINT ["spherad-controlplane"]
+CMD ["-config", "/etc/spherad/config.yaml"]

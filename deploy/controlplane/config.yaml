@@ -1,0 +1,25 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+
+auth:
+  auth1:
+    type: ldap
+    url: ldap://ldap:389
+    bind_dn: cn=admin,dc=example,dc=org
+    bind_password: admin
+    base_dn: dc=example,dc=org
+    user_filter: (uid={username})
+    user_password_attribute: userPassword
+
+radius:
+  default_deployment:
+    listen_ip: 0.0.0.0
+    auth_port: 1812
+    shared_secret: testing123
+    auth_sources:
+      - auth1
+
+status:
+  heartbeat_interval_seconds: 10
+  stale_after_seconds: 30
