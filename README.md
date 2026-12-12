@@ -22,6 +22,27 @@ This project is at version 0.1 and is intended for development and early testing
 /cmd         Executable entry points.
 /internal    Internal packages.
 /deploy      Docker Compose and seed data.
+/docs        Setup, configuration, and release notes.
+```
+
+## Documentation
+
+- [Configuration reference](docs/configuration.md): Control Plane YAML config and radlet bootstrap environment variables.
+- [Release notes](docs/release-notes-v0.1.md): what is in v0.1 and its known limitations.
+
+## Building
+
+All four binaries build with the Makefile:
+
+```sh
+make build
+```
+
+Binaries are written to `bin/`. Run the tests and linters with:
+
+```sh
+make test
+make lint
 ```
 
 ## Local development environment
