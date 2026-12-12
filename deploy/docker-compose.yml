@@ -41,3 +41,12 @@ services:
       CONTROL_PLANE_URL: "http://control-plane:8080"
     ports:
       - "1812:1812/udp"
+
+  testclient:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.testclient
+    profiles:
+      - tools
+    depends_on:
+      - radlet
